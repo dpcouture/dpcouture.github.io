@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Locating charges on a plate – Dominic Couture</title>
+  <meta name="description" content="Multimeter readings turned into a 3D map of voltage, used to find an anode and a cathode on a semiconducting plate.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/main.js" defer></script>
+  <noscript><style>.line>span,.lede,.actions,[data-reveal],.chip,.result,.photo>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
+</head>
+<body>
+  <div class="track" aria-hidden="true"><div class="track__fill"></div></div>
+  <main class="wrap">
+    <header class="page-head">
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__brand" href="../index.html">Dominic Couture</a>
+        <a href="../index.html#work">All projects</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <p class="meta"><strong>WPI PH 1121</strong>Python, Matplotlib</p>
+      <h1 class="title"><span class="line"><span>Locating charges</span></span><span class="line"><span>on a plate</span></span></h1>
+      <p class="lede">Multimeter readings turned into a 3D map of voltage, used to find an anode and a cathode on a semiconducting plate.</p>
+      <figure class="photo" data-reveal="photo"><img class="contain" src="../assets/img/charge.jpg" alt="Voltage readings (left) and the fitted surface (right)" decoding="async"></figure>
+    </header>
+
+    <section class="section">
+      <h2 data-reveal>The problem</h2>
+      <p class="prose" data-reveal>In the PH 1121 electricity and magnetism lab at WPI, the task was to find where an anode and a cathode sit on a semiconducting plate, using only voltage measurements.</p>
+    </section>
+
+    <section class="section">
+      <h2 data-reveal>How I did it</h2>
+      <div class="steps">
+        <article class="entry" data-reveal="slide"><div class="meta"><strong>Measure</strong></div><div><p>Used a multimeter to record the voltage difference at points across the plate.</p></div></article>
+        <article class="entry" data-reveal="slide"><div class="meta"><strong>Plot</strong></div><div><p>Entered the data into a Python Matplotlib program, along with the maximum applied voltage, and plotted voltage against X and Y position.</p></div></article>
+        <article class="entry" data-reveal="slide"><div class="meta"><strong>Locate</strong></div><div><p>Fit a surface through the points and used it, with the applied voltage, to estimate where the electrodes sit.</p></div></article>
+      </div>
+    </section>
+
+    <!-- <section class="section">
+      <h2 data-reveal>Results</h2>
+      <div class="results" data-reveal="results"><div class="result" style="--i:0"><b data-value="2" data-prefix="" data-suffix="">2</b><span>electrodes located</span></div></div>
+    </section> -->
+
+    <section class="section">
+      <div class="skill-group" data-reveal="group"><h3>Built with</h3><div class="chips"><span class="chip" style="--i:0">Python</span><span class="chip" style="--i:1">Matplotlib</span><span class="chip" style="--i:2">Multimeter measurements</span><span class="chip" style="--i:3">Data visualization</span><span class="chip" style="--i:4">Electric potential</span></div></div>
+    </section>
+
+    <section class="section contact">
+      <div class="links" data-reveal><a href="../index.html#work">All projects</a><a href="../index.html#contact">Contact</a></div>
+    </section>
+  </main>
+</body>
+</html>

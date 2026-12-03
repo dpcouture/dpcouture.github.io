@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anti-topple elevator control – Dominic Couture</title>
+  <meta name="description" content="A kinematics model and PD controller that keep a tall robot upright, however hard it accelerates.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/main.js" defer></script>
+  <noscript><style>.line>span,.lede,.actions,[data-reveal],.chip,.result,.photo>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
+</head>
+<body>
+  <div class="track" aria-hidden="true"><div class="track__fill"></div></div>
+  <main class="wrap">
+    <header class="page-head">
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__brand" href="../index.html">Dominic Couture</a>
+        <a href="../index.html#work">All projects</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <p class="meta"><strong>FIRST Robotics #8410</strong>Kinematics, PD control</p>
+      <h1 class="title"><span class="line"><span>Anti-topple</span></span><span class="line"><span>elevator control</span></span></h1>
+      <p class="lede">A kinematics model and PD controller that keep a tall robot upright, however hard it accelerates.</p>
+      <div class="actions"><a class="btn" href="https://youtu.be/UCDhOKHJcyU?si=Am4hFOZ_JqkNHYy7&amp;t=25" target="_blank" rel="noopener">Watch it in competition</a></div>
+      <figure class="photo" data-reveal="photo"><img class="contain" src="../assets/img/seesaw.jpg" alt="The seesaw model on the robot" decoding="async"></figure>
+    </header>
+
+    <section class="section">
+      <h2 data-reveal>The problem</h2>
+      <p class="prose" data-reveal>In my final year of FRC, the game required a 6.5 ft elevator on a drivetrain that delivers almost instant torque. Raise the elevator and accelerate hard, and the robot could tip over and be unable to right itself.</p>
+    </section>
+
+    <section class="section">
+      <h2 data-reveal>How I did it</h2>
+      <div class="steps">
+        <article class="entry" data-reveal="slide"><div class="meta"><strong>Model</strong></div><div><p>Treated the robot as a seesaw: a roughly 15 lb intake on one end and an 81 lb drivetrain (the 96 lb robot minus the intake) on the other, with the center of mass as the pivot.</p></div></article>
+        <article class="entry" data-reveal="slide"><div class="meta"><strong>Balance</strong></div><div><p>Worked out the seesaw length that makes the intake’s counter-torque equal the drivetrain’s acceleration torque. That gave a curve of the maximum safe height for each acceleration.</p></div></article>
+        <article class="entry" data-reveal="slide"><div class="meta"><strong>Control</strong></div><div><p>Read the onboard IMU and a through-bore encoder on the elevator, overrode any unsafe height command, and fed the result to a PD controller (PID without the I term, to keep movement quick).</p></div></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="gallery"><figure class="photo" data-reveal="photo"><img class="contain" src="../assets/img/graph.jpg" alt="Maximum height versus acceleration" loading="lazy" decoding="async"></figure><figure class="photo" data-reveal="photo"><img class="contain" src="../assets/img/robot.jpg" alt="The robot at competition" loading="lazy" decoding="async"></figure></div>
+    </section>
+    <section class="section">
+      <h2 data-reveal>Results</h2>
+      <div class="results" data-reveal="results">
+        <div class="result" style="--i:0">
+          <b data-value="6.5" data-prefix="" data-suffix=" ft">6.5 ft</b>
+          <span>elevator reach</span>
+        </div>
+        <div class="result" style="--i:1">
+          <b data-value="96" data-prefix="" data-suffix=" lb">96 lb</b>
+          <span>robot competition weight</span>
+        </div>
+        <div class="result" style="--i:2">
+          <b data-value="0" data-prefix="" data-suffix="">0</b>
+          <span>unplanned floor visits</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="skill-group" data-reveal="group"><h3>Built with</h3><div class="chips"><span class="chip" style="--i:0">PD control</span><span class="chip" style="--i:1">Kinematic modeling</span><span class="chip" style="--i:2">IMU</span><span class="chip" style="--i:3">Through-bore encoder</span><span class="chip" style="--i:4">FRC #8410</span></div></div>
+    </section>
+
+    <section class="section contact">
+      <div class="links" data-reveal><a href="../index.html#work">All projects</a><a href="../index.html#contact">Contact</a></div>
+    </section>
+  </main>
+</body>
+</html>

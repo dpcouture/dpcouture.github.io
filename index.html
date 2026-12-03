@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dominic Couture – Engineering Portfolio</title>
+  <meta name="description" content="Robotics engineering student at WPI focused on control systems. Projects in robotics, racing, and coursework.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <noscript>
+    <style>
+      .line>span, .lede, .actions, [data-reveal], .chip, .result, .photo>* {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <div class="track" aria-hidden="true">
+    <div class="track__fill"></div>
+  </div>
+  <main class="wrap">
+    <header class="hero" id="top">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__brand" href="#top">Dominic Couture</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="hero__main">
+        <h1 class="title">
+          <span class="line"><span>Dominic</span></span>
+          <span class="line"><span>Couture</span></span>
+        </h1>
+        <p class="lede">
+          Robotics engineering student at WPI, focused on control systems. I break complex systems into mechanical, electrical, and software parts, then test each one until the whole thing works.
+        </p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#work">See my work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" id="work">
+      <h2 data-reveal>Highlighted projects</h2>
+      <article class="entry" data-reveal="slide">
+        <div class="meta">
+          <strong>Orbital mechanics</strong>Python, Euler’s method
+        </div>
+        <div>
+          <h3><a href="projects/orbital-trajectory.html">Orbital trajectory simulation</a></h3>
+          <p>A Python solver that predicts how a 50 kg instrument package descends toward the asteroid Bennu.</p>
+          <ul class="specs">
+            <li>4-state model</li>
+            <li>Euler integration</li>
+            <li>1361 s predicted arrival</li>
+          </ul>
+        </div>
+      </article>
+      <article class="entry" data-reveal="slide">
+        <div class="meta">
+          <strong>Formula SAE</strong>Onshape, DFM, PCB design
+        </div>
+        <div>
+          <h3><a href="projects/steering-wheel.html">Steering wheel design</a></h3>
+          <p>A driver-focused wheel built around a quarter-inch aluminum baseplate, designed to be easy to manufacture and affordable to build.</p>
+          <ul class="specs">
+            <li>10 electrical pins</li>
+            <li>10 in by 6 in baseplate</li>
+            <li>FIA quick release</li>
+          </ul>
+        </div>
+      </article>
+      <article class="entry" data-reveal="slide">
+        <div class="meta">
+          <strong>FIRST Robotics #8410</strong>Kinematics, PD control
+        </div>
+        <div>
+          <h3><a href="projects/anti-topple.html">Anti-topple elevator control</a></h3>
+          <p>A kinematics model and PD controller that limit elevator height, so a 96 lb robot with a 6.5 ft lift can’t tip over.</p>
+          <ul class="specs">
+            <li>6.5 ft elevator</li>
+            <li>IMU and encoder feedback</li>
+            <li>Used in competition</li>
+          </ul>
+        </div>
+      </article>
+      <article class="entry" data-reveal="slide">
+        <div class="meta">
+          <strong>WPI RBE 1001</strong>Holonomic drive, PID, AprilTags
+        </div>
+        <div>
+          <h3><a href="projects/fruit-harvesting-robot.html">Autonomous fruit-harvesting robot</a></h3>
+          <p>A holonomic robot that pulls 3D-printed “fruit” off PVC branches with no driver input.</p>
+          <ul class="specs">
+            <li>Holonomic drivetrain</li>
+            <li>3 PID loops</li>
+            <li>Flywheel end effector</li>
+          </ul>
+        </div>
+      </article>
+      <article class="entry" data-reveal="slide">
+        <div class="meta">
+          <strong>WPI PH-1121</strong>Python, Matplotlib
+        </div>
+        <div>
+          <h3><a href="projects/charge-location-lab.html">Locating charges on a plate</a></h3>
+          <p>Multimeter readings turned into 3D plots that estimate where the anode and cathode sit on a semiconducting plate.</p>
+          <ul class="specs">
+            <li>Voltage mapping</li>
+            <li>3D surface plot</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="skills">
+      <h2 data-reveal>Tools I reach for</h2>
+      <p class="intro" data-reveal>
+        I move between mechanical design, electronics, and software, because most real problems cross all three.
+      </p>
+      <div class="skills">
+        <div class="skill-group" data-reveal="group">
+          <h3>Controls and robotics</h3>
+          <div class="chips">
+            <span class="chip" style="--i:0">Control systems</span>
+            <span class="chip" style="--i:1">PID and PD control</span>
+            <span class="chip" style="--i:2">State-space models</span>
+            <span class="chip" style="--i:3">Sensor characterization</span>
+            <span class="chip" style="--i:4">Odometry Architecture</span>
+          </div>
+        </div>
+        <div class="skill-group" data-reveal="group">
+          <h3>Design and fabrication</h3>
+          <div class="chips">
+            <span class="chip" style="--i:0">Onshape</span>
+            <span class="chip" style="--i:1">SolidWorks</span>
+            <span class="chip" style="--i:2">DFM and DFA</span>
+            <span class="chip" style="--i:3">PCB design</span>
+            <span class="chip" style="--i:4">Soldering</span>
+            <span class="chip" style="--i:5">Finite Element Analysis</span>
+          </div>
+        </div>
+        <div class="skill-group" data-reveal="group">
+          <h3>Software and process</h3>
+          <div class="chips">
+            <span class="chip" style="--i:0">Python</span>
+            <span class="chip" style="--i:1">Bash</span>
+            <span class="chip" style="--i:2">Network security</span>
+            <span class="chip" style="--i:3">CI/CD</span>
+            <span class="chip" style="--i:4">Version control</span>
+            <span class="chip" style="--i:5">Data analytics</span>
+            <span class="chip" style="--i:6">Agile and Scrum</span>
+          </div>
+        </div>
+      </div>
+    </section>
+      
+
+    <section class="section" id="education">
+      <h2 data-reveal>Education</h2>
+      <ul class="timeline" data-reveal>
+        <li>
+          <time>2025 – 2029</time>
+          <div>
+            <b>B.S. Robotics Engineering, Worcester Polytechnic Institute</b>
+            <p>Mathematics minor, concentration in control systems. GPA 3.92, Dean’s List.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="experiences">
+      <h2 data-reveal>Experiences</h2>
+      <ul class="timeline" data-reveal>
+        <li>
+          <time>09/2026 – now</time>
+          <div>
+            <b>Undergraduate Research Engineer, Aerial Control and Perception Laboratory</b>
+            <p>Building custom research drones from components and learning state-space and underactuated-systems control theory.</p>
+          </div>
+        </li>
+        <li>
+          <time>08/2025 – now</time>
+          <div>
+            <b>Project Manager and Driver Inputs Member, Formula SAE</b>
+            <p>Coordinating six subteams and 60+ members while designing the steering wheel.</p>
+          </div>
+        </li>
+        <li>
+          <time>06/2026 – 08/2026</time>
+          <div>
+            <b>Mechanical Engineering Intern, John Olson Advanced Manufacturing Center</b>
+            <p>Fixed a pin-force oscillation in an additive friction stir deposition system by retuning its PID controller, and documented a legacy CNC platform.</p>
+          </div>
+        </li>
+        <li>
+          <time>06/2025 – 08/2025</time>
+          <div>
+            <b>Engineering Intern, Advanced Automation LLC.</b>
+            <p>Designed parts and built end-of-arm tools for robotic work cells.</p>
+          </div>
+        </li>
+        <li>
+          <time>06/2022 – 04/2025</time>
+          <div>
+            <b>Senior Routing Security Developer, UNH InterOperability Lab</b>
+            <p>Tested network protection products for USGv6 certification.</p>
+          </div>
+        </li>
+        <li>
+          <time>10/2021 – 07/2025</time>
+          <div>
+            <b>Team Co-lead, Oyster River Overdrive (FRC #8410)</b>
+            <p>Led a 50-member team and built its swerve drivetrain and autonomous-driving library.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section contact" id="contact">
+      <h2 data-reveal>Let’s build something.</h2>
+      <p class="intro" data-reveal>
+        I’m open to internships, research, and project teams. Email is the fastest way to reach me.
+      </p>
+      <a class="email" href="mailto:d.paul.couture@gmail.com" data-reveal>d.paul.couture@gmail.com</a>
+      <div class="links" data-reveal>
+        <a href="https://github.com/dpcouture" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/dominic-p-couture/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html></div>

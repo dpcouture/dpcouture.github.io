@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbital trajectory simulation – Dominic Couture</title>
+  <meta name="description" content="A custom Python solver that predicts how long a tethered probe takes to descend to the asteroid Bennu.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/main.js" defer></script>
+  <noscript>
+    <style>
+      .line>span, .lede, .actions, [data-reveal], .chip, .result, .photo>* {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <div class="track" aria-hidden="true">
+    <div class="track__fill"></div>
+  </div>
+  <main class="wrap">
+    <header class="page-head">
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__brand" href="../index.html">Dominic Couture</a>
+        <a href="../index.html#work">All projects</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <p class="meta">
+        <strong>Orbital mechanics</strong>Python, Euler’s method
+      </p>
+      <h1 class="title">
+        <span class="line"><span>Orbital trajectory</span></span>
+        <span class="line"><span>simulation</span></span>
+      </h1>
+      <p class="lede">
+        A custom Python solver that predicts how long a tethered probe takes to descend to the asteroid Bennu.
+      </p>
+      <figure class="photo" data-reveal="photo">
+        <img class="contain" src="../assets/img/orbit.jpg" alt="The package’s orbit in a fixed frame" decoding="async">
+      </figure>
+    </header>
+
+    <section class="section">
+      <h2 data-reveal>The problem</h2>
+      <p class="prose" data-reveal>
+        In a simulated follow-up to NASA’s OSIRIS-REx mission, a 50 kg instrument package is released from orbit about 309 m from Bennu’s center, with a small radial push. The goal: find the time it takes to reach 1 m above the surface.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 data-reveal>How I did it</h2>
+      <div class="steps">
+        <article class="entry" data-reveal="slide">
+          <div class="meta"><strong>Derive</strong></div>
+          <div>
+            <p>
+              Wrote the radial and azimuthal equations of motion from Newton’s law of gravitation in polar coordinates. Conservation of angular momentum makes the package speed up sideways as it falls, which resists the descent.
+            </p>
+          </div>
+        </article>
+        <article class="entry" data-reveal="slide">
+          <div class="meta"><strong>Simulate</strong></div>
+          <div>
+            <p>
+              Turned the coupled nonlinear equations into a four-variable state-space model and built an Euler solver in Python with a 0.5 s step. Interpolation finds the exact target, periapsis, and apoapsis crossings.
+            </p>
+          </div>
+        </article>
+        <article class="entry" data-reveal="slide">
+          <div class="meta"><strong>Explore</strong></div>
+          <div>
+            <p>
+              The baseline push of 0.01 m/s never reaches the target. The package settles into an ellipse with a closest approach of 286.4 m, and the minimum push that just grazes the target is about 0.0325 m/s.
+            </p>
+          </div>
+        </article>
+        <article class="entry" data-reveal="slide">
+          <div class="meta"><strong>Check</strong></div>
+          <div>
+            <p>
+              At the reference push of 0.05 m/s, the model predicts arrival at 1361 s against a 1154 s benchmark, an 18% difference I traced to the Euler step size and orbit tolerances.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="gallery gallery--single">
+        <figure class="photo" data-reveal="photo">
+          <img class="contain" src="../assets/img/states.jpg" alt="All four state variables over time" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 data-reveal>Key Numbers</h2>
+      <div class="results" data-reveal="results">
+        <div class="result" style="--i:0">
+          <b data-value="1361" data-prefix="" data-suffix=" s">1361 s</b>
+          <span>predicted arrival time</span>
+        </div>
+        <div class="result" style="--i:1">
+          <b data-value="18" data-prefix="" data-suffix="%">18%</b>
+          <span>variance from the benchmark</span>
+        </div>
+        <div class="result" style="--i:2">
+          <b data-value="4" data-prefix="" data-suffix="">4</b>
+          <span>state variables</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="skill-group" data-reveal="group">
+        <h3>Built with</h3>
+        <div class="chips">
+          <span class="chip" style="--i:0">Python</span>
+          <span class="chip" style="--i:1">Matplotlib</span>
+          <span class="chip" style="--i:2">State-space models</span>
+          <span class="chip" style="--i:3">Euler’s method</span>
+          <span class="chip" style="--i:4">Orbital mechanics</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact">
+      <div class="links" data-reveal>
+        <a href="../index.html#work">All projects</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

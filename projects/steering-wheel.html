@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steering wheel design – Dominic Couture</title>
+  <meta name="description" content="A steering wheel designed for the driver first, and for easy, affordable manufacturing second.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/main.js" defer></script>
+  <noscript><style>.line>span,.lede,.actions,[data-reveal],.chip,.result,.photo>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
+</head>
+<body>
+  <div class="track" aria-hidden="true"><div class="track__fill"></div></div>
+  <main class="wrap">
+    <header class="page-head">
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__brand" href="../index.html">Dominic Couture</a>
+        <a href="../index.html#work">All projects</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <p class="meta"><strong>Formula SAE</strong>Onshape, DFM, PCB design</p>
+      <h1 class="title"><span class="line"><span>Steering</span></span><span class="line"><span>wheel design</span></span></h1>
+      <p class="lede">A steering wheel designed for the driver first, and for easy, affordable manufacturing second.</p>
+      <figure class="photo" data-reveal="photo"><img class="contain" src="../assets/img/wheel.jpg" alt="The steering wheel design in Onshape" decoding="async"></figure>
+    </header>
+
+    <section class="section">
+      <h2 data-reveal>The problem</h2>
+      <p class="prose" data-reveal>The new car needed a wheel the whole team could trust. For a full school year, every member designed their own wheel independently and defended it in design reviews, so the final design wouldn’t be stuck on one early idea.</p>
+    </section>
+
+    <section class="section">
+      <h2 data-reveal>How I did it</h2>
+      <div class="steps">
+        <article class="entry" data-reveal="slide"><div class="meta"><strong>Prototype</strong></div><div><p>Tested hand placement with a cardboard mockup, then a full-scale 3D print, and refined the shape with feedback from competition drivers.</p></div></article>
+        <article class="entry" data-reveal="slide"><div class="meta"><strong>Design</strong></div><div><p>Built the wheel in Onshape around a quarter-inch aluminum baseplate within a 10 in by 6 in limit. The grips are PLA or PETG, ready to be wrapped in a softer material.</p></div></article>
+        <article class="entry" data-reveal="slide"><div class="meta"><strong>Integrate</strong></div><div><p>Mounted it to an FIA-specification quick release that carries 10 electrical pins, and reverse engineered magnetic paddle shifters that reset with a click.</p></div></article>
+        <article class="entry" data-reveal="slide"><div class="meta"><strong>Next</strong></div><div><p>Adding a Raspberry Pi compute module, a screen, 4 buttons, 2 dials, and an LED strip for a rev limiter, on a PCB I’m designing to mount to the baseplate.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="gallery"><figure class="photo" data-reveal="photo"><img class="contain" src="../assets/img/wheelside.jpg" alt="The wheel from the side, showing the quick release" loading="lazy" decoding="async"></figure><figure class="photo" data-reveal="photo"><img class="contain" src="../assets/img/wheelpcb.jpg" alt="The planned electronics layout" loading="lazy" decoding="async"></figure></div>
+    </section>
+    <!-- <section class="section">
+      <h2 data-reveal>Results</h2>
+      <div class="results" data-reveal="results"><div class="result" style="--i:0"><b data-value="10" data-prefix="" data-suffix="">10</b><span>electrical pins at the quick release</span></div><div class="result" style="--i:1"><b data-value="0.25" data-prefix="" data-suffix=" in">0.25 in</b><span>aluminum baseplate</span></div><div class="result" style="--i:2"><b data-value="6" data-prefix="" data-suffix="">6</b><span>controls planned: 4 buttons and 2 dials</span></div></div>
+    </section> -->
+
+    <section class="section">
+      <div class="skill-group" data-reveal="group"><h3>Built with</h3><div class="chips"><span class="chip" style="--i:0">Onshape</span><span class="chip" style="--i:1">DFM and DFA</span><span class="chip" style="--i:2">3D printing</span><span class="chip" style="--i:3">PCB design</span><span class="chip" style="--i:4">Design reviews</span></div></div>
+    </section>
+
+    <section class="section contact">
+      <div class="links" data-reveal><a href="../index.html#work">All projects</a><a href="../index.html#contact">Contact</a></div>
+    </section>
+  </main>
+</body>
+</html>
